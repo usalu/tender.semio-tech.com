@@ -1,0 +1,29 @@
+{
+  "name": "semio Tender",
+  "short_name": "Tender",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fcfbf8",
+  "icons": [
+    {"src": "./mark.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
+  "shortcuts": [
+    {"name": "GAEB DA XML", "url": "./?editor=gaeb"},
+    {"name": "ÖNORM A 2063", "url": "./?editor=onorm"},
+    {"name": "SIA 451", "url": "./?editor=sia"}
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/json": [".tendering"],
+        "application/xml": [".x80", ".x81", ".x82", ".x83", ".x84", ".x85", ".x86", ".x87", ".gaeb", ".onlv", ".onorm"],
+        "application/zip": [".crbx"],
+        "text/plain": [".e1s", ".01s"]
+      }
+    }
+  ]
+}

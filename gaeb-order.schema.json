@@ -1,0 +1,28 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "$id":"https://tender.semio-tech.com/gaeb-order.schema.json",
+  "title":"GAEB DA XML X86 order and X87 confirmation details",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["owner","contractor","number","date"],
+  "properties":{
+    "confirmation":{"const":true},
+    "owner":{"$ref":"#/definitions/address"},
+    "contractor":{"$ref":"#/definitions/address"},
+    "number":{"type":"string","maxLength":20,"pattern":"^\\S(?:[^\\r\\n\\t]*\\S)?$"},
+    "date":{"type":"string","pattern":"^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$"}
+  },
+  "definitions":{
+    "address":{
+      "type":"object",
+      "additionalProperties":false,
+      "required":["name","street","postalCode","city"],
+      "properties":{
+        "name":{"type":"string","maxLength":163,"pattern":"^\\S(?:[^\\r\\n\\t]*\\S)?$"},
+        "street":{"type":"string","maxLength":40,"pattern":"^\\S(?:[^\\r\\n\\t]*\\S)?$"},
+        "postalCode":{"type":"string","maxLength":20,"pattern":"^\\S(?:[^\\r\\n\\t]*\\S)?$"},
+        "city":{"type":"string","maxLength":40,"pattern":"^\\S(?:[^\\r\\n\\t]*\\S)?$"}
+      }
+    }
+  }
+}

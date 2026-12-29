@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tender.semio-tech.com/sia-replies.schema.json",
+  "title": "Swiss multi-rate supplier replies",
+  "description": "The semio-sia-replies.json manifest inside a .bid.zip. Each original file is stored at vat-<rate to two decimal places>/<name>. The ZIP and its expanded members are each limited to 32 MiB.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "bidder", "parts"],
+  "properties": {
+    "version": { "const": 1 },
+    "bidder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "allOf": [{ "pattern": "\\S" }, { "not": { "pattern": "[\\u0000-\\u001f\\u007f]" } }]
+    },
+    "parts": {
+      "type": "array",
+      "description": "VAT rates are unique across parts. Names may repeat at different rates.",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rate", "name"],
+        "properties": {
+          "rate": { "type": "number", "minimum": 0, "maximum": 100, "multipleOf": 0.01 },
+          "name": {
+            "type": "string",
+            "description": "A portable basename of at most 240 UTF-8 bytes, with an original CRBX, E1S or 01S extension. Windows device names are forbidden.",
+            "maxLength": 240,
+            "not": { "pattern": "^(?:[Cc][Oo][Nn](?:(?:[Ii][Nn]|[Oo][Uu][Tt])\\$)?|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|(?:[Cc][Oo][Mm]|[Ll][Pp][Tt])[1-9¹²³]) *\\." },
+            "pattern": "^[^/\\\\<>:\"|?*\\u0000-\\u001f\\u007f]+\\.(?:[Cc][Rr][Bb][Xx]|[Ee]1[Ss]|01[Ss])$"
+          }
+        }
+      }
+    }
+  }
+}

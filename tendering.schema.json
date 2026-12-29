@@ -1,23 +1,59 @@
 {
-  "$schema":"http://json-schema.org/draft-07/schema#",
-  "$id":"https://tender.semio-tech.com/tendering.schema.json",
-  "title":"Tendering",
-  "type":"object","additionalProperties":false,
-  "required":["title","number","client","currency","date","tax","items"],
-  "properties":{
-    "title":{"type":"string"},"number":{"type":"string"},"client":{"type":"string"},
-    "currency":{"type":"string","pattern":"^[A-Z]{3}$"},
-    "date":{"type":"string","pattern":"^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"},
-    "tax":{"type":"number","minimum":0,"maximum":100},
-    "items":{"type":"array","items":{"$ref":"#/definitions/item"}}
-  },
-  "definitions":{"item":{
-    "type":"object","additionalProperties":false,
-    "required":["id","kind","code","title","description","unit","quantity","price"],
-    "properties":{
-      "id":{"type":"string","minLength":1},"kind":{"enum":["section","item"]},
-      "code":{"type":"string"},"title":{"type":"string"},"description":{"type":"string"},
-      "unit":{"type":"string"},"quantity":{"type":"number"},"price":{"type":"number"}
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tender.semio-tech.com/tendering.schema.json",
+  "title": "Tendering",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "number", "client", "currency", "date", "tax", "items"],
+  "if": { "required": ["unpriced"] },
+  "then": {
+    "not": { "required": ["commercial"] },
+    "properties": {
+      "tax": { "const": 0 },
+      "items": { "type": "array", "items": { "type": "object", "not": { "required": ["tax"] }, "properties": { "price": { "const": 0 } } } }
     }
-  }}
+  },
+  "properties": {
+    "unpriced": { "const": true, "description": "Invitation to bid. Omit for a priced bill, including work offered at zero." },
+    "title": { "type": "string" },
+    "number": { "type": "string" },
+    "client": { "type": "string" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "date": { "type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+    "tax": { "type": "number", "minimum": 0, "maximum": 100 },
+    "commercial": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"}},
+    "items": { "type": "array", "items": { "$ref": "#/definitions/item" } }
+  },
+  "definitions": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["section", "note"] } } },
+          "then": { "not": { "anyOf": [{ "required": ["tax"] }, { "required": ["provisional"] }, { "required": ["group"] }] } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "note" } } },
+          "then": { "properties": { "code": { "const": "" }, "unit": { "const": "" }, "quantity": { "const": 0 }, "price": { "const": 0 } } }
+        }
+      ],
+      "dependencies": { "group": ["variant"], "variant": ["group"] },
+      "required": ["id", "kind", "code", "title", "description", "unit", "quantity", "price"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["section", "item", "note"], "description": "Notes carry preliminary remarks between positions. They have no code, quantity or price." },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "unit": { "type": "string" },
+        "quantity": { "type": "number" },
+        "price": { "type": "number" },
+        "tax": { "type": "number", "minimum": 0, "maximum": 100 },
+        "provisional": { "enum": ["excluded", "included"], "description": "Provisional work ordered only on instruction. Excluded work is priced but does not count towards totals." },
+        "group": { "type": "string", "pattern": "^[1-9][0-9]{0,3}$", "description": "Group of a base position and its alternatives." },
+        "variant": { "type": "integer", "minimum": 0, "maximum": 99, "description": "0 is the base position of the group. Alternatives are priced but do not count towards totals." }
+      }
+    }
+  }
 }

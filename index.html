@@ -1,3 +1,24 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfbf8"><title>Tender · semio</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"></head>
-<body><main id="app" aria-busy="true"><progress></progress></main><input id="file" type="file" hidden><dialog aria-labelledby="heading"></dialog><div id="toast" role="status" hidden></div><script type="module" src="./app.js"></script></body></html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; worker-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fcfbf8" />
+    <title>Tender · semio</title>
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" aria-busy="true"><progress></progress></main>
+    <input id="file" type="file" multiple hidden />
+    <dialog aria-labelledby="heading"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
